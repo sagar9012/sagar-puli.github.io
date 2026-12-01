@@ -225,17 +225,6 @@ section.block { padding-block: 88px; border-bottom: 1px solid var(--line); }
 }
 a.p-media:hover .open-hint, a.p-media:focus-visible .open-hint { opacity: 1; transform: none; }
 
-/* PharmaCast stacked screenshots */
-.shots { position: absolute; inset: 0; }
-.shot {
-  position: absolute; width: 82%; height: auto; border-radius: 10px; border: 1px solid var(--line);
-  box-shadow: var(--shadow); transition: transform .35s ease;
-}
-.shot.back { left: 5%; top: 9%; transform: rotate(-2.5deg); }
-.shot.front { right: 4%; bottom: -14%; transform: rotate(1.5deg); }
-a.p-media:hover .shot.back { transform: rotate(-3.5deg) translate(-6px, -4px); }
-a.p-media:hover .shot.front { transform: rotate(.5deg) translate(4px, -8px); }
-
 /* LabelLens mini chat */
 .mini-chat {
   position: absolute; inset: 28px; display: grid; gap: 12px; align-content: center;
@@ -370,7 +359,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .pulse { animation: none; }
-  .fade, .shot, .btn { transition: none; }
+  .fade, .btn { transition: none; }
 }
 </style>
 </head>
@@ -452,8 +441,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="metric"><b>2 yrs</b><span>building GenAI apps at ThoughtFocus and GyanSys</span></div>
     <div class="metric"><b>0.97</b><span>Ragas faithfulness on LabelLens answers</span></div>
-    <div class="metric"><b>−16%</b><span>forecast error (WAPE) vs baseline in PharmaCast</span></div>
-    <div class="metric"><b>3</b><span>AI products shipped, 2 live demos you can open</span></div>
+    <div class="metric"><b>2,091</b><span>section-aware label chunks, hybrid FAISS + BM25 search</span></div>
+    <div class="metric"><b>0.86</b><span>Ragas context recall on a 10-question test set</span></div>
   </div>
 </div>
 
@@ -465,7 +454,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="eyebrow">Selected work</div>
         <h2>Projects</h2>
       </div>
-      <p>One production GenAI tool and two end-to-end projects. The last two are live, so click through and try them.</p>
+      <p>One production GenAI solution and one end-to-end RAG project. LabelLens is live, so click through and try it.</p>
     </div>
 
     <div class="projects">
@@ -533,34 +522,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </div>
       </article>
 
-      <!-- PharmaCast -->
-      <article class="project">
-        <a class="p-media" href="https://pharmacast-sagar.streamlit.app/" target="_blank" rel="noopener" aria-label="Open the PharmaCast live app in a new tab">
-          <div class="shots">
-            <img class="shot back" src="pharmacast-planner.jpg" alt="" loading="lazy" width="1400" height="1000">
-            <img class="shot front" src="pharmacast-dashboard.jpg" alt="PharmaCast dashboard showing forecast error and weekly sales by category" loading="lazy" width="1400" height="1000">
-          </div>
-          <span class="open-hint">Open live app ↗</span>
-        </a>
-        <div class="p-body">
-          <div class="p-kicker"><span class="pill live">Live demo</span><span>Forecasting · Supply chain</span></div>
-          <h3>PharmaCast<small>Pharma sales forecasting &amp; inventory planner</small></h3>
-          <p>Forecasts weekly demand for 8 drug categories across 301 weeks of pharmacy sales using Holt-Winters, LightGBM and an ensemble, validated with a 52-week rolling-origin backtest. The dashboard turns each forecast into safety stock and reorder decisions.</p>
-          <div class="p-stats">
-            <div class="p-stat"><b>22.6%</b><span>WAPE, vs 26.8% baseline</span></div>
-            <div class="p-stat"><b>−13%</b><span>safety stock at 95% service</span></div>
-            <div class="p-stat"><b>52 wk</b><span>rolling backtest</span></div>
-          </div>
-          <div class="stack"><span>pandas</span><span>statsmodels</span><span>LightGBM</span><span>SciPy</span><span>Plotly</span><span>Streamlit</span></div>
-          <div class="p-actions">
-            <a class="btn btn-accent" href="https://pharmacast-sagar.streamlit.app/" target="_blank" rel="noopener">
-              Open PharmaCast
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </a>
-            <span class="p-note">Opens in a new tab. Free hosting may take ~30 seconds to wake up.</span>
-          </div>
-        </div>
-      </article>
 
     </div>
   </div>
